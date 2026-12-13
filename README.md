@@ -1,13 +1,13 @@
 <div align="center">
 
-# citecheck
+<picture><img src="docs/banner.svg" width="100%" alt="citecheck. A research assistant that examines its own citations. Example: the claim 500 million becomes 50 million, because the saved page says 50 million."></picture>
 
 **A research assistant that examines its own citations and shows where the sources disagree.**
 
-[![ci](https://github.com/JavorMin/citecheck/actions/workflows/ci.yml/badge.svg)](https://github.com/JavorMin/citecheck/actions/workflows/ci.yml)
-![Python 3.12](https://img.shields.io/badge/Python-3.12-1D4E89)
-![React 19](https://img.shields.io/badge/React-19-1D4E89)
-![License MIT](https://img.shields.io/badge/license-MIT-5B6472)
+[![ci](https://img.shields.io/github/actions/workflow/status/JavorMin/citecheck/ci.yml?branch=main&label=ci&style=flat-square&labelColor=1A1A1D)](https://github.com/JavorMin/citecheck/actions/workflows/ci.yml)
+![Python 3.12](https://img.shields.io/badge/Python-3.12-6A1E55?style=flat-square&labelColor=1A1A1D)
+![React 19](https://img.shields.io/badge/React-19-6A1E55?style=flat-square&labelColor=1A1A1D)
+![License MIT](https://img.shields.io/badge/license-MIT-6A1E55?style=flat-square&labelColor=1A1A1D)
 
 ![The citecheck run window: live steps, the report with citations, and the ledger with one corrected claim](docs/screenshot.jpg)
 
@@ -20,19 +20,27 @@
 
 ## Contents
 
-1. [Purpose](#1-purpose)
-2. [How the pipeline operates](#2-how-the-pipeline-operates)
-3. [Test results](#3-test-results)
-4. [Start the system](#4-start-the-system)
-5. [Use the system](#5-use-the-system)
-6. [Connect the live services](#6-connect-the-live-services)
-7. [Do the tests](#7-do-the-tests)
-8. [API](#8-api)
-9. [Safety](#9-safety)
-10. [Limits](#10-limits)
-11. [Files and documents](#11-files-and-documents)
+<table>
+<tr>
+<td align="center" width="16%"><a href="#1-purpose"><img src="docs/icons/quote.svg" width="44" alt=""><br>Purpose</a></td>
+<td align="center" width="16%"><a href="#2-how-the-pipeline-operates"><img src="docs/icons/claim.svg" width="44" alt=""><br>How the pipeline operates</a></td>
+<td align="center" width="16%"><a href="#3-test-results"><img src="docs/icons/ledger.svg" width="44" alt=""><br>Test results</a></td>
+<td align="center" width="16%"><a href="#4-start-the-system"><img src="docs/icons/terminal.svg" width="44" alt=""><br>Start the system</a></td>
+<td align="center" width="16%"><a href="#5-use-the-system"><img src="docs/icons/ask.svg" width="44" alt=""><br>Use the system</a></td>
+<td align="center" width="16%"><a href="#6-connect-the-live-services"><img src="docs/icons/plug.svg" width="44" alt=""><br>Connect the live services</a></td>
+</tr>
+<tr>
+<td align="center" width="16%"><a href="#7-do-the-tests"><img src="docs/icons/flask.svg" width="44" alt=""><br>Do the tests</a></td>
+<td align="center" width="16%"><a href="#8-api"><img src="docs/icons/braces.svg" width="44" alt=""><br>API</a></td>
+<td align="center" width="16%"><a href="#9-safety"><img src="docs/icons/shield.svg" width="44" alt=""><br>Safety</a></td>
+<td align="center" width="16%"><a href="#10-limits"><img src="docs/icons/conflict.svg" width="44" alt=""><br>Limits</a></td>
+<td align="center" width="16%"><a href="#11-files-and-documents"><img src="docs/icons/books.svg" width="44" alt=""><br>Files and documents</a></td>
+</tr>
+</table>
 
-## 1. Purpose
+<picture><img src="docs/divider.svg" width="100%" alt=""></picture>
+
+## <picture><img src="docs/icons/quote.svg" width="36" align="absmiddle" alt=""></picture>&nbsp;1. Purpose
 
 A model can write a report with citations that look correct. But the source does not always say the same thing.
 
@@ -43,7 +51,7 @@ citecheck examines each claim and shows the result:
 - The system corrects or removes a claim that has no support.
 - The report shows the sources that disagree and the possible cause.
 
-## 2. How the pipeline operates
+## <picture><img src="docs/icons/claim.svg" width="36" align="absmiddle" alt=""></picture>&nbsp;2. How the pipeline operates
 
 ![Pipeline diagram: an agent collects exact quotes. A gate rejects quotes that are not in the saved page. A separate step examines each claim, and code corrects or removes the failed claims.](docs/architecture.svg)
 
@@ -68,7 +76,7 @@ Only step 2 lets the model select the next action. Code controls the sequence of
 | Standard | 16 | 24 | 6 minutes |
 | Deep | 30 | 45 | 12 minutes |
 
-## 3. Test results
+## <picture><img src="docs/icons/ledger.svg" width="36" align="absmiddle" alt=""></picture>&nbsp;3. Test results
 
 Date of the test: 2026-12-13. The test used a clean copy of this repository and the offline mode.
 
@@ -99,7 +107,9 @@ The simple pipeline does 5 searches, reads 5 pages and selects quotes. It has no
 > [!CAUTION]
 > The offline verifier compares words and numbers. It does not understand a negative sentence. Do not use its results for real decisions.
 
-## 4. Start the system
+<picture><img src="docs/divider.svg" width="100%" alt=""></picture>
+
+## <picture><img src="docs/icons/terminal.svg" width="36" align="absmiddle" alt=""></picture>&nbsp;4. Start the system
 
 You must have [uv](https://docs.astral.sh/uv/) and Node 22.18 or a later version. Keys are not necessary.
 
@@ -131,7 +141,7 @@ You must have [uv](https://docs.astral.sh/uv/) and Node 22.18 or a later version
 
 5. Open <http://127.0.0.1:8104> in a browser.
 
-## 5. Use the system
+## <picture><img src="docs/icons/ask.svg" width="36" align="absmiddle" alt=""></picture>&nbsp;5. Use the system
 
 1. Click **Research**. The left panel shows each step immediately.
 2. Read the report in the center panel.
@@ -141,7 +151,7 @@ You must have [uv](https://docs.astral.sh/uv/) and Node 22.18 or a later version
 6. Open **Conflicts** to see the sources that disagree.
 7. Click **Export** to get the report as a Markdown file.
 
-## 6. Connect the live services
+## <picture><img src="docs/icons/plug.svg" width="36" align="absmiddle" alt=""></picture>&nbsp;6. Connect the live services
 
 > [!CAUTION]
 > Live runs cost money. `MAX_RUN_COST_USD` stops the search at the cost limit. The initial value is 1.50.
@@ -153,7 +163,7 @@ You must have [uv](https://docs.astral.sh/uv/) and Node 22.18 or a later version
 
 You can connect one service without the other. If one service is local, the run keeps the offline mark.
 
-## 7. Do the tests
+## <picture><img src="docs/icons/flask.svg" width="36" align="absmiddle" alt=""></picture>&nbsp;7. Do the tests
 
 | Task | Command |
 |---|---|
@@ -162,7 +172,7 @@ You can connect one service without the other. If one service is local, the run 
 | Measure the verifier and the two pipelines | `uv run python eval/run_eval.py` |
 | Measure the 17 live questions (two keys are necessary) | `uv run python eval/run_eval.py --live` |
 
-## 8. API
+## <picture><img src="docs/icons/braces.svg" width="36" align="absmiddle" alt=""></picture>&nbsp;8. API
 
 | Method | Path | Function |
 |---|---|---|
@@ -175,14 +185,14 @@ You can connect one service without the other. If one service is local, the run 
 | POST | `/api/runs/{id}/cancel` | Stops a run. |
 | GET | `/api/runs`, `/health` | Gives the list of runs and the mode. |
 
-## 9. Safety
+## <picture><img src="docs/icons/shield.svg" width="36" align="absmiddle" alt=""></picture>&nbsp;9. Safety
 
 - The system does not open private network addresses. This is the SSRF protection.
 - The text of a web page is data. The system does not obey instructions in a page.
 - The system rejects a repeated search. A page that was read before comes from the local copy.
 - The agent stops after two rounds with no new evidence.
 
-## 10. Limits
+## <picture><img src="docs/icons/conflict.svg" width="36" align="absmiddle" alt=""></picture>&nbsp;10. Limits
 
 - **The live services have no real test.** No real search and no model call went through this system.
 - The offline report is a list of quotes. It does not show the quality of the text that Claude writes.
@@ -192,7 +202,7 @@ You can connect one service without the other. If one service is local, the run 
 - The SSRF protection finds the address and then connects. A DNS change between these two steps is a risk.
 - There is no limit for each visitor. Do not put the system on a public address.
 
-## 11. Files and documents
+## <picture><img src="docs/icons/books.svg" width="36" align="absmiddle" alt=""></picture>&nbsp;11. Files and documents
 
 ```text
 citecheck/   plan, gather, tools, compare, write, verify, repair, server
@@ -200,11 +210,13 @@ fixtures/    demo pages
 eval/        40 labelled pairs, 17 questions, evaluation program
 web/         React user interface
 tests/       automatic tests
-docs/        diagram, screenshot, presentation
+docs/        banner, icons, diagram, screenshot, presentation
 ```
 
 - [Presentation (PDF)](docs/presentation.pdf): a short description of the project with pictures.
 - [DECISIONS.md](DECISIONS.md): each technical decision, the options and the data.
+
+<picture><img src="docs/divider.svg" width="100%" alt=""></picture>
 
 **Language:** This file follows the writing rules of ASD-STE100 Simplified Technical English. It has no formal STE certification.
 

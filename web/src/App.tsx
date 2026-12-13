@@ -3,6 +3,7 @@ import {
   api, VERDICT_LABEL, VERDICT_STYLE,
   type Claim, type HistoryRow, type Mode, type Report, type RunEvent, type RunView, type Snapshot, type Source,
 } from "./api";
+import { Icon, LOGO } from "./icons";
 import { Markdown } from "./Markdown";
 import { activityFeed } from "./feed";
 
@@ -30,10 +31,10 @@ export default function App() {
   return (
     <div className="min-h-screen flex flex-col">
       <header className="bg-slate-900 text-white px-4 py-2 flex items-center gap-4">
-        <a href="#/" className="font-bold text-lg">citecheck</a>
+        <a href="#/" className="flex items-center gap-2 font-bold text-lg"><img src={LOGO} alt="" className="size-7" />citecheck</a>
         <nav className="flex gap-3 text-sm">
-          <a href="#/" className="hover:underline">Ask</a>
-          <a href="#/history" className="hover:underline">History</a>
+          <a href="#/" className="inline-flex items-center gap-1.5 hover:underline"><Icon name="ask" />Ask</a>
+          <a href="#/history" className="inline-flex items-center gap-1.5 hover:underline"><Icon name="clock" />History</a>
         </nav>
         {mode?.offline && (
           <span role="status" className="ml-auto rounded bg-amber-400 text-slate-900 text-xs font-semibold px-2 py-1"
@@ -90,7 +91,7 @@ function Ask() {
           <button type="button" key={q} onClick={() => setQuestion(q)} className="block text-left text-sm text-blue-700 hover:underline">{q}</button>
         ))}
       </div>
-      <button disabled={busy} className="rounded bg-blue-700 text-white px-4 py-2 disabled:opacity-50">{busy ? "Starting..." : "Research"}</button>
+      <button disabled={busy} className="inline-flex items-center gap-1.5 rounded bg-blue-700 text-white px-4 py-2 disabled:opacity-50"><Icon name="search" />{busy ? "Starting..." : "Research"}</button>
       {error && <p role="alert" className="text-rose-700 text-sm">{error}</p>}
     </form>
   );
@@ -197,7 +198,7 @@ function RunPage({ id }: { id: number }) {
   return (
     <div className="grid grid-cols-12 gap-3 p-3">
       <section className="col-span-3 bg-white rounded shadow p-3 h-[calc(100vh-8rem)] overflow-auto" aria-live="polite">
-        <h2 className="font-semibold mb-2">Live activity</h2>
+        <h2 className="flex items-center gap-2 font-semibold mb-2"><Icon name="pulse" className="size-5" />Live activity</h2>
         <p className="text-sm mb-2">Status: <strong>{run?.status ?? "..."}</strong></p>
         <dl className="grid grid-cols-2 text-xs gap-1 mb-3">
           <dt>Searches</dt><dd>{counters.searches}</dd>
@@ -207,7 +208,7 @@ function RunPage({ id }: { id: number }) {
         </dl>
         {run?.plan && (
           <div className="mb-3 text-xs">
-            <h3 className="font-semibold">Plan</h3>
+            <h3 className="flex items-center gap-1.5 font-semibold"><Icon name="plan" />Plan</h3>
             <ol className="list-decimal pl-4">{run.plan.subquestions.map((s, i) => <li key={i}>{s.text}</li>)}</ol>
           </div>
         )}
@@ -227,13 +228,13 @@ function RunPage({ id }: { id: number }) {
         {report ? (
           <>
             <Markdown text={report.ui_markdown.split("\n## Sources")[0]} chip={chip} />
-            <h2 className="mt-6 mb-2 text-lg font-bold border-b border-slate-200">Sources</h2>
+            <h2 className="mt-6 mb-2 flex items-center gap-2 text-lg font-bold border-b border-slate-200"><Icon name="books" className="size-5" />Sources</h2>
             <ol className="text-sm space-y-1">
               {sources.filter((s) => s.number && !s.duplicate_of).sort((a, b) => a.number! - b.number!).map((s) => (
                 <li key={s.id}>[{s.number}] <a className="text-blue-700 hover:underline" href={s.url} target="_blank" rel="noreferrer noopener">{s.title ?? s.domain}</a> <span className="text-slate-500">({s.source_type}, {s.published_at ?? "undated"})</span></li>
               ))}
             </ol>
-            <a href={`/api/runs/${id}/export.md`} className="inline-block mt-4 text-sm text-blue-700 hover:underline">Export Markdown</a>
+            <a href={`/api/runs/${id}/export.md`} className="inline-flex items-center gap-1.5 mt-4 text-sm text-blue-700 hover:underline"><Icon name="download" />Export Markdown</a>
           </>
         ) : draft ? (
           <pre className="whitespace-pre-wrap text-sm text-slate-600">{draft}</pre>
@@ -246,7 +247,7 @@ function RunPage({ id }: { id: number }) {
         <div role="tablist" className="flex gap-1 mb-3">
           {(["ledger", "conflicts", "sources"] as const).map((t) => (
             <button key={t} role="tab" aria-selected={tab === t} onClick={() => setTab(t)}
-              className={`px-2 py-1 rounded text-sm capitalize ${tab === t ? "bg-slate-800 text-white" : "bg-slate-100"}`}>{t}</button>
+              className={`inline-flex items-center gap-1.5 px-2 py-1 rounded text-sm capitalize ${tab === t ? "bg-slate-800 text-white" : "bg-slate-100"}`}><Icon name={TAB_ICON[t]} />{t}</button>
           ))}
         </div>
         {tab === "ledger" && <Ledger claims={report?.claims} live={liveClaims} />}
@@ -269,6 +270,7 @@ function RunPage({ id }: { id: number }) {
   );
 }
 
+const TAB_ICON = { ledger: "ledger", conflicts: "conflict", sources: "books" } as const;
 const fmtRate = (r: number | null | undefined) => (r == null ? "-" : `${Math.round(r * 100)}%`);
 
 function Ledger({ claims, live }: { claims?: Claim[]; live: { idx: number; text: string; verdict: string }[] }) {
@@ -367,7 +369,7 @@ function SnapshotModal({ sourceId, evidenceId, onClose }: { sourceId: number; ev
             <p className="font-semibold truncate">{snap?.title ?? "Loading..."}</p>
             <p className="text-xs text-slate-500 truncate">Saved snapshot of {snap?.url}</p>
           </div>
-          <button onClick={onClose} className="rounded bg-slate-100 px-2 py-1 text-sm">Close</button>
+          <button onClick={onClose} className="inline-flex items-center gap-1.5 rounded bg-slate-100 px-2 py-1 text-sm"><Icon name="cross" />Close</button>
         </div>
         <pre className="whitespace-pre-wrap text-sm p-4 overflow-auto">{parts}</pre>
       </div>
@@ -380,7 +382,7 @@ function History() {
   useEffect(() => { api<{ runs: HistoryRow[] }>("/api/runs").then((r) => setRows(r.runs)); }, []);
   return (
     <div className="max-w-4xl mx-auto mt-8 bg-white rounded shadow p-4">
-      <h1 className="text-xl font-bold mb-3">Past runs</h1>
+      <h1 className="flex items-center gap-2 text-xl font-bold mb-3"><Icon name="clock" className="size-5" />Past runs</h1>
       <table className="w-full text-sm">
         <thead><tr className="text-left border-b"><th>#</th><th>Question</th><th>Depth</th><th>Status</th><th>Mode</th><th>Support rate</th></tr></thead>
         <tbody>
