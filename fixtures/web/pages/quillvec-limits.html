@@ -1,0 +1,14 @@
+<!doctype html>
+<!-- Placeholder page written for the citecheck demo. Fictional product and site; not real data. -->
+<html lang="en"><head><meta charset="utf-8"><title>Quillvec documentation: capacity and limits</title><meta name="date" content="2026-06-02"></head>
+<body><nav><a href="/">Home</a> | <a href="/about">About</a></nav>
+<article><h1>Quillvec documentation: capacity and limits</h1>
+<p>Published 2 June 2026.</p>
+<p>This page lists the tested capacity limits for Quillvec 4.2.</p>
+<p>A single Quillvec node supports up to 50 million vectors of 768 dimensions with the HNSW index.</p>
+<p>Clusters shard automatically above that size, and clusters of up to 2 billion vectors have been tested.</p>
+<p>Each node needs about 64 GB of RAM per 50 million vectors when vectors are stored at full precision.</p>
+<p>Product quantization reduces memory use by roughly 4x with a small loss in recall.</p>
+<p>Metadata filters are applied during graph traversal, so filtered queries do not need a separate post-filter step.</p>
+</article>
+<footer><p>Placeholder content for the citecheck demo. All names are fictional.</p></footer></body></html>

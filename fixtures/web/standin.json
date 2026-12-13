@@ -1,0 +1,62 @@
+{
+  "_about": "Script for the OFFLINE stand-in model only (used when no ANTHROPIC_API_KEY is set). Placeholder content.",
+  "plans": [
+    {
+      "match_any": [
+        "vector database",
+        "vector db",
+        "vector store"
+      ],
+      "plan": {
+        "subquestions": [
+          {
+            "text": "How many vectors can each option hold on one node or one cluster?",
+            "queries": [
+              "quillvec vectors per node capacity limit",
+              "strata vector cluster capacity"
+            ]
+          },
+          {
+            "text": "What p95 query latency do tests report at around 10 million vectors?",
+            "queries": [
+              "quillvec p95 latency 10 million vectors benchmark",
+              "vector database latency benchmark"
+            ]
+          },
+          {
+            "text": "What operational trade-offs do users report, such as managed hosting or index rebuild time?",
+            "queries": [
+              "quillvec production experience rebuilding index schema change",
+              "managed vector database servers team operate"
+            ]
+          },
+          {
+            "text": "Which option fits a scale of about 20 million vectors, and what should be measured before choosing?",
+            "queries": [
+              "vector database choice at 20 million vectors scale",
+              "strata vector scale recall recommendation"
+            ]
+          }
+        ],
+        "must_contain": [
+          "capacity per node or cluster",
+          "measured latency at a stated scale",
+          "operational trade-offs"
+        ],
+        "prefer_sources": [
+          "official documentation",
+          "independent benchmarks"
+        ],
+        "distrust_sources": [
+          "vendor marketing about its own product",
+          "undated or old pages"
+        ]
+      }
+    }
+  ],
+  "planted": {
+    "quote_contains": "A single Quillvec node supports up to 50 million vectors",
+    "claim": "A single Quillvec node supports up to 500 million vectors of 768 dimensions with the HNSW index.",
+    "uncited_sentence": "Index memory at this scale is usually 2 to 3 times the raw vector size."
+  }
+}
