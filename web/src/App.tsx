@@ -30,8 +30,8 @@ export default function App() {
   const runMatch = hash.match(/^#\/runs\/(\d+)/);
   return (
     <div className="min-h-screen flex flex-col">
-      <header className="bg-slate-900 text-white px-4 py-2 flex items-center gap-4">
-        <a href="#/" className="flex items-center gap-2 font-bold text-lg"><img src={LOGO} alt="" className="size-7" />citecheck</a>
+      <header className="border-b-4 border-brand-500 bg-slate-900 text-white px-4 py-2 flex items-center gap-4">
+        <a href="#/" className="flex items-center gap-2 font-display font-bold text-lg"><img src={LOGO} alt="" className="size-7" />citecheck</a>
         <nav className="flex gap-3 text-sm">
           <a href="#/" className="inline-flex items-center gap-1.5 hover:underline"><Icon name="ask" />Ask</a>
           <a href="#/history" className="inline-flex items-center gap-1.5 hover:underline"><Icon name="clock" />History</a>
@@ -88,10 +88,10 @@ function Ask() {
       <div className="space-y-1">
         <span className="text-sm font-medium">Examples</span>
         {EXAMPLES.map((q) => (
-          <button type="button" key={q} onClick={() => setQuestion(q)} className="block text-left text-sm text-blue-700 hover:underline">{q}</button>
+          <button type="button" key={q} onClick={() => setQuestion(q)} className="block text-left text-sm text-brand-700 hover:underline">{q}</button>
         ))}
       </div>
-      <button disabled={busy} className="inline-flex items-center gap-1.5 rounded bg-blue-700 text-white px-4 py-2 disabled:opacity-50"><Icon name="search" />{busy ? "Starting..." : "Research"}</button>
+      <button disabled={busy} className="inline-flex items-center gap-1.5 rounded bg-brand-700 text-white px-4 py-2 disabled:opacity-50"><Icon name="search" />{busy ? "Starting..." : "Research"}</button>
       {error && <p role="alert" className="text-rose-700 text-sm">{error}</p>}
     </form>
   );
@@ -176,12 +176,12 @@ function RunPage({ id }: { id: number }) {
     const c = claimsByIdx.get(claimIdx);
     const cites = c?.citations.filter((x) => x.source_number === n) ?? [];
     return (
-      <span className="relative group inline-block">
+      <span className="group inline-block">
         <button type="button" onClick={() => cites[0] && setSnap({ sourceId: cites[0].source_id, evidenceId: cites[0].evidence_id })}
-          className="mx-0.5 rounded bg-blue-100 text-blue-800 text-xs px-1 align-super hover:bg-blue-200" aria-label={`Source ${n}, open the saved snapshot`}>
+          className="mx-0.5 rounded bg-brand-100 text-brand-800 text-xs px-1 align-super hover:bg-brand-200" aria-label={`Source ${n}, open the saved snapshot`}>
           {n}
         </button>
-        <span className="hidden group-hover:block group-focus-within:block absolute z-20 left-0 top-5 w-96 rounded border border-slate-300 bg-white p-3 text-xs shadow-lg">
+        <span className="hidden group-hover:block group-focus-within:block absolute z-20 left-4 right-4 rounded border border-slate-300 bg-white p-3 text-xs shadow-lg">
           {c && <span className="mb-1 block"><Badge verdict={c.status} /> {c.repair_action && <em className="text-slate-500">{c.repair_action}</em>}</span>}
           {cites.map((x) => (
             <span key={x.evidence_id} className="block mb-1">
@@ -219,7 +219,7 @@ function RunPage({ id }: { id: number }) {
         </ol>
       </section>
 
-      <section className="col-span-6 bg-white rounded shadow p-4 h-[calc(100vh-8rem)] overflow-auto">
+      <section className="relative col-span-6 bg-white rounded shadow p-4 h-[calc(100vh-8rem)] overflow-auto">
         <h1 className="text-xl font-bold mb-1">{run?.question}</h1>
         {report?.mode.offline && (
           <p className="text-xs rounded bg-amber-100 text-amber-900 p-2 mb-2">Offline mode: this report was assembled by deterministic stand-in code from a local fixture corpus of placeholder pages. It is not model output and not live web search.</p>
@@ -231,10 +231,10 @@ function RunPage({ id }: { id: number }) {
             <h2 className="mt-6 mb-2 flex items-center gap-2 text-lg font-bold border-b border-slate-200"><Icon name="books" className="size-5" />Sources</h2>
             <ol className="text-sm space-y-1">
               {sources.filter((s) => s.number && !s.duplicate_of).sort((a, b) => a.number! - b.number!).map((s) => (
-                <li key={s.id}>[{s.number}] <a className="text-blue-700 hover:underline" href={s.url} target="_blank" rel="noreferrer noopener">{s.title ?? s.domain}</a> <span className="text-slate-500">({s.source_type}, {s.published_at ?? "undated"})</span></li>
+                <li key={s.id}>[{s.number}] <a className="text-brand-700 hover:underline" href={s.url} target="_blank" rel="noreferrer noopener">{s.title ?? s.domain}</a> <span className="text-slate-500">({s.source_type}, {s.published_at ?? "undated"})</span></li>
               ))}
             </ol>
-            <a href={`/api/runs/${id}/export.md`} className="inline-flex items-center gap-1.5 mt-4 text-sm text-blue-700 hover:underline"><Icon name="download" />Export Markdown</a>
+            <a href={`/api/runs/${id}/export.md`} className="inline-flex items-center gap-1.5 mt-4 text-sm text-brand-700 hover:underline"><Icon name="download" />Export Markdown</a>
           </>
         ) : draft ? (
           <pre className="whitespace-pre-wrap text-sm text-slate-600">{draft}</pre>
@@ -247,7 +247,7 @@ function RunPage({ id }: { id: number }) {
         <div role="tablist" className="flex gap-1 mb-3">
           {(["ledger", "conflicts", "sources"] as const).map((t) => (
             <button key={t} role="tab" aria-selected={tab === t} onClick={() => setTab(t)}
-              className={`inline-flex items-center gap-1.5 px-2 py-1 rounded text-sm capitalize ${tab === t ? "bg-slate-800 text-white" : "bg-slate-100"}`}><Icon name={TAB_ICON[t]} />{t}</button>
+              className={`inline-flex items-center gap-1.5 px-2 py-1 rounded text-sm capitalize ${tab === t ? "bg-brand-700 text-white" : "bg-slate-100"}`}><Icon name={TAB_ICON[t]} />{t}</button>
           ))}
         </div>
         {tab === "ledger" && <Ledger claims={report?.claims} live={liveClaims} />}
@@ -388,7 +388,7 @@ function History() {
         <tbody>
           {rows.map((r) => (
             <tr key={r.id} className="border-b border-slate-100">
-              <td><a className="text-blue-700 hover:underline" href={`#/runs/${r.id}`}>{r.id}</a></td>
+              <td><a className="text-brand-700 hover:underline" href={`#/runs/${r.id}`}>{r.id}</a></td>
               <td>{r.question}</td><td>{r.depth}{r.pipeline === "baseline" ? " (baseline)" : ""}</td><td>{r.status}</td>
               <td>{r.mode.offline ? "offline" : "live"}</td><td>{fmtRate(r.support_rate_after_repair)}</td>
             </tr>
