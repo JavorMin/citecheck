@@ -3,6 +3,7 @@ import asyncio
 import functools
 import ipaddress
 import json
+import os
 import socket
 import threading
 import warnings
@@ -228,7 +229,9 @@ class _FixtureHandler(SimpleHTTPRequestHandler):
 
 
 class _Server(ThreadingHTTPServer):
-    allow_reuse_address = False   # on Windows SO_REUSEADDR would let two servers share the port
+    # Windows: SO_REUSEADDR would let two servers share the port. Linux/macOS: without it, a restart cannot
+    # bind for about a minute (TIME_WAIT) and the demo corpus would be unreachable.
+    allow_reuse_address = os.name != "nt"
     daemon_threads = True
 
 
